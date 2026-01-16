@@ -46,5 +46,14 @@ with DAG(
         python_callable=insert_weather_data,
     )
     
+    # Tâche 3: Nettoyer et transformer les données
+    transform = PythonOperator(
+        task_id='clean_and_transform_data',
+        python_callable=clean_and_transform_data,
+    )
+    
     # Définir l'ordre d'exécution
-    test_connection >> collect_and_insert
+    test_connection >> collect_and_insert >> transform
+    
+    
+    
